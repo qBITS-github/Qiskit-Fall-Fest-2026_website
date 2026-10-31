@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
 import { hackathon } from "@/data/event";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -54,6 +54,16 @@ export function HackathonSection() {
         </ul>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={hackathon.submissionHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-pink-fill px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-pink-fill-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink"
+          >
+            Submit your project
+            <ArrowUpRight aria-hidden className="h-4 w-4" />
+            <span className="sr-only"> via Google Forms (opens in a new tab)</span>
+          </a>
           <Link
             href="/hackathon"
             className="group inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-7 py-3 text-sm font-bold text-pink-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-pink"

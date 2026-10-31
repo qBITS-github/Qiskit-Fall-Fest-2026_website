@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Clock, FileText, Users } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HackathonCountdown } from "@/components/hackathon/HackathonCountdown";
+import { HackathonSubmissionBanner } from "@/components/hackathon/HackathonSubmissionBanner";
 import { Pending } from "@/components/ui/Pending";
 import { QffFigure } from "@/components/ui/QffFigure";
 import { Section } from "@/components/ui/Section";
@@ -27,6 +28,7 @@ export default function HackathonPage() {
             className="pointer-events-none absolute -right-12 top-36 w-64 opacity-[0.12] sm:right-0 lg:right-[4%] lg:w-80"
           />
           <div className="relative mx-auto max-w-6xl">
+            <HackathonSubmissionBanner />
             <Link
               href="/#hackathon"
               className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-ink-dim transition-colors hover:border-pink/50 hover:text-pink-ink"

@@ -60,6 +60,7 @@ export const hackathon = {
   details: "To be announced",
   rulebookHref: "",
   registerHref: "/hackathon-registration",
+  submissionHref: "https://forms.gle/ZjNSTkbdhvhGLiPz7",
 };
 
 export const eventDetails: EventDetail[] = [
