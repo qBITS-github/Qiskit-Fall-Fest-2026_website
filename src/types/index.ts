@@ -14,8 +14,11 @@ export interface ProblemStatement {
   title: string;
   description: string;
   deliverables?: string[];
+  judgingCriteria?: string[];
   /** Optional brief stored under /public, e.g. /hackathon/quantum-search.pdf. */
   documentHref?: string;
+  /** Optional supporting dataset for the challenge. */
+  datasetHref?: string;
 }
 
 export interface EventDetail {
@@ -37,12 +40,13 @@ export interface ScheduleItem {
   description: string;
   track?: string;
   venue?: string;
+  webinarHref?: string;
 }
 
 export interface Webinar {
   href: string;
-  number: string;
-  password: string;
+  number?: string;
+  password?: string;
 }
 
 export interface SocialLink {

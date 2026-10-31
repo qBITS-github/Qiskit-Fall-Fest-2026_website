@@ -7,6 +7,14 @@ export const dayWebinars: Partial<Record<string, Webinar>> = {
     number: "2516 966 7797",
     password: "1122",
   },
+  "Thu, Oct 29": {
+    href: "https://bitspilani.webex.com/bitspilani/j.php?MTID=mcd5b0819693468469feb23a67c2a1359",
+    number: "2517 179 1129",
+    password: "1122 (1122 when dialing from a video system)",
+  },
+  "Sat, Oct 31": {
+    href: "https://bitspilani.webex.com/bitspilani/j.php?MTID=m0cdc78bc0ca9fa34ae0d3787cdfba7bb",
+  },
 };
 
 // One entry per scheduled talk. Open slots are left out until they are filled.
@@ -59,6 +67,8 @@ export const schedule: ScheduleItem[] = [
     time: "4:00 PM - 5:30 PM",
     title: "Indrakshi Raychowdhury",
     description: "",
+    webinarHref:
+      "https://bitspilani.webex.com/bitspilani/j.php?MTID=mbfb7097957303f76bd7a4e13e5a5e1ba",
   },
   {
     id: "oct30-1",
@@ -70,6 +80,8 @@ export const schedule: ScheduleItem[] = [
     description: "IIT Madras",
     venue: "DLT 9",
     track: "In person",
+    webinarHref:
+      "https://bitspilani.webex.com/bitspilani/j.php?MTID=m91120f3e314d01ae7680c5d359c4fbda",
   },
   // Sat, Oct 31
   {
@@ -80,7 +92,7 @@ export const schedule: ScheduleItem[] = [
     time: "11:00 AM - 12:30 PM",
     title: "Bhupendra Singh",
     description: "DRDO",
-    venue: "Venue TBC",
+    venue: "Telepresence Room",
     track: "In person",
   },
   {
@@ -91,7 +103,7 @@ export const schedule: ScheduleItem[] = [
     time: "12:30 PM - 2:00 PM",
     title: "Santosh Kumar",
     description: "IIT Goa, Photonics",
-    venue: "Venue TBC",
+    venue: "Telepresence Room",
     track: "In person",
   },
   {
@@ -100,9 +112,9 @@ export const schedule: ScheduleItem[] = [
     endsAt: "2026-10-31T16:00:00+05:30",
     day: "Sat, Oct 31",
     time: "3:00 PM - 4:00 PM",
-    title: "Anupama Ray",
+    title: "Ritajit Majumdar",
     description: "IBM India",
-    venue: "Venue TBC",
+    venue: "Telepresence Room",
     track: "Virtual",
   },
   {
@@ -111,9 +123,9 @@ export const schedule: ScheduleItem[] = [
     endsAt: "2026-10-31T17:00:00+05:30",
     day: "Sat, Oct 31",
     time: "4:00 PM - 5:00 PM",
-    title: "Ritajit Majumdar",
+    title: "Anupama Ray",
     description: "IBM India",
-    venue: "Venue TBC",
+    venue: "Telepresence Room",
     track: "Virtual",
   },
   // Sun, Nov 1
