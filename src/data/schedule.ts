@@ -140,7 +140,7 @@ export const schedule: ScheduleItem[] = [
     time: "11:00 AM - 12:30 PM",
     title: "Vedangi Pathak",
     description: "IBM Vancouver",
-    venue: "DLT 8",
+    venue: "Telepresence Room",
     track: "Virtual",
   },
   {
@@ -151,7 +151,7 @@ export const schedule: ScheduleItem[] = [
     time: "12:30 PM - 2:00 PM",
     title: "Seiji Yunoki",
     description: "RIKEN",
-    venue: "DLT 8",
+    venue: "Telepresence Room",
     track: "Virtual",
   },
 ];
