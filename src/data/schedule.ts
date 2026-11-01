@@ -15,6 +15,9 @@ export const dayWebinars: Partial<Record<string, Webinar>> = {
   "Sat, Oct 31": {
     href: "https://bitspilani.webex.com/bitspilani/j.php?MTID=m0cdc78bc0ca9fa34ae0d3787cdfba7bb",
   },
+  "Sun, Nov 1": {
+    href: "https://bitspilani.webex.com/bitspilani/j.php?MTID=m6295b062bf91d597068e970f3f85aaaa",
+  },
 };
 
 // One entry per scheduled talk. Open slots are left out until they are filled.
