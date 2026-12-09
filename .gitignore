@@ -1,5 +1,6 @@
 node_modules
 .next
+*.tsbuildinfo
 .DS_Store
 *.log
 docs
@@ -22,3 +23,6 @@ env.local
 *.key
 *.p12
 *.pfx
+
+ui.md
+team_images/

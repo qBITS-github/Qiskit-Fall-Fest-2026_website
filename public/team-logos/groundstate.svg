@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-labelledby="t">
+  <title id="t">Ground State logo</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1F4B"/>
+      <stop offset="1" stop-color="#3A2A7A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7CF5E0"/>
+      <stop offset="1" stop-color="#2BC4C4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Mark: a timetable grid where one slot collapses into a qubit -->
+  <rect x="10" y="10" width="140" height="140" rx="30" fill="url(#bg)"/>
+  <g fill="#FFFFFF" fill-opacity="0.16">
+    <rect x="30" y="30" width="28" height="28" rx="6"/>
+    <rect x="66" y="30" width="28" height="28" rx="6"/>
+    <rect x="102" y="30" width="28" height="28" rx="6"/>
+    <rect x="30" y="66" width="28" height="28" rx="6"/>
+    <rect x="102" y="66" width="28" height="28" rx="6"/>
+    <rect x="30" y="102" width="28" height="28" rx="6"/>
+    <rect x="66" y="102" width="28" height="28" rx="6"/>
+    <rect x="102" y="102" width="28" height="28" rx="6"/>
+  </g>
+  <!-- filled slots = assigned classes -->
+  <rect x="102" y="30" width="28" height="28" rx="6" fill="#FFB547"/>
+  <rect x="30" y="102" width="28" height="28" rx="6" fill="#FF6B8B"/>
+  <!-- centre slot: the qubit -->
+  <ellipse cx="80" cy="80" rx="24" ry="9" fill="none" stroke="#7CF5E0" stroke-width="2.5" transform="rotate(-30 80 80)"/>
+  <ellipse cx="80" cy="80" rx="24" ry="9" fill="none" stroke="#7CF5E0" stroke-width="2.5" stroke-opacity="0.6" transform="rotate(30 80 80)"/>
+  <circle cx="80" cy="80" r="9" fill="url(#glow)"/>
+  <!-- ground-state baseline -->
+  <path d="M30 141 H130" stroke="#7CF5E0" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Wordmark -->
+  <text x="176" y="82" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="800" fill="#1B1F4B" letter-spacing="-1">Ground<tspan fill="#2BC4C4">State</tspan></text>
+  <text x="178" y="114" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#6B6F9A" letter-spacing="3">QUANTUM TIMETABLE LAB</text>
+</svg>

@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, Trophy } from "lucide-react";
 import { hackathon } from "@/data/event";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { QffFigure } from "@/components/ui/QffFigure";
 import { Pending, isPending } from "@/components/ui/Pending";
-import { HackathonCountdown } from "@/components/hackathon/HackathonCountdown";
 
 /**
  * The hackathon: a short brief, its tracks, the rulebook, and a way in.
@@ -54,19 +53,7 @@ export function HackathonSection() {
           ))}
         </ul>
 
-        <HackathonCountdown />
-
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a
-            href={hackathon.submissionHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-pink-fill px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-pink-fill-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink"
-          >
-            Submit your project
-            <ArrowUpRight aria-hidden className="h-4 w-4" />
-            <span className="sr-only"> via Google Forms (opens in a new tab)</span>
-          </a>
           <Link
             href="/hackathon"
             className="group inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-7 py-3 text-sm font-bold text-pink-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-pink"
@@ -74,6 +61,11 @@ export function HackathonSection() {
             <FileText aria-hidden className="h-4 w-4" />
             View Problem Statements
             <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+
+          <Link href="/hackathon#results" className="group inline-flex items-center gap-2 rounded-full bg-pink-fill px-7 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-pink-fill-hover">
+            <Trophy aria-hidden className="h-4 w-4" /> View Winners
+            <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
 
           {hackathon.rulebookHref ? (
@@ -95,13 +87,6 @@ export function HackathonSection() {
             </span>
           )}
 
-          <Link
-            href={hackathon.registerHref}
-            className="group inline-flex items-center gap-2 rounded-full bg-pink-fill px-7 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-pink-fill-hover"
-          >
-            Register for the Hackathon
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
         </div>
       </div>
     </Section>

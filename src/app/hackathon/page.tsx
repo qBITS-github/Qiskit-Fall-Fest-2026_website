@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Clock, FileText, Users } from "lucide-react";
+import { ArrowLeft, Clock, FileText, Users } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { HackathonCountdown } from "@/components/hackathon/HackathonCountdown";
-import { HackathonSubmissionBanner } from "@/components/hackathon/HackathonSubmissionBanner";
+import { HackathonWinners } from "@/components/hackathon/HackathonWinners";
 import { Pending } from "@/components/ui/Pending";
 import { QffFigure } from "@/components/ui/QffFigure";
 import { Section } from "@/components/ui/Section";
@@ -13,8 +12,8 @@ import { event, hackathon } from "@/data/event";
 import { problemStatements } from "@/data/problem-statements";
 
 export const metadata: Metadata = {
-  title: "Hackathon Problem Statements",
-  description: `Explore Beginner and Advanced hackathon problem statements for ${event.fullName}.`,
+  title: "Hackathon Results",
+  description: `Meet the winning teams and explore the original Beginner and Advanced challenge briefs from ${event.fullName}.`,
 };
 
 export default function HackathonPage() {
@@ -28,7 +27,6 @@ export default function HackathonPage() {
             className="pointer-events-none absolute -right-12 top-36 w-64 opacity-[0.12] sm:right-0 lg:right-[4%] lg:w-80"
           />
           <div className="relative mx-auto max-w-6xl">
-            <HackathonSubmissionBanner />
             <Link
               href="/#hackathon"
               className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/60 px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-ink-dim transition-colors hover:border-pink/50 hover:text-pink-ink"
@@ -41,11 +39,10 @@ export default function HackathonPage() {
               {event.shortName} / Hackathon
             </p>
             <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-pink-ink sm:text-6xl lg:text-7xl">
-              Problem Statements
+              Hackathon Results
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-dim">
-              Review the problem statements for the Beginner and Advanced tracks.
-              Select a challenge and consult its complete brief for technical requirements, evaluation criteria, and submission details.
+              The 2026 hackathon has concluded. Meet the winning teams and revisit the original challenge briefs below.
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs text-ink-dim">
@@ -59,30 +56,12 @@ export default function HackathonPage() {
               </span>
             </div>
 
-            <HackathonCountdown />
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-4 py-2 font-mono text-xs uppercase tracking-wider text-pink-ink">
+              Concluded on 1 Nov 2026 — Winners Announced
+            </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href={hackathon.registerHref}
-                className="group inline-flex items-center gap-2 rounded-full bg-pink-fill px-7 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-pink-fill-hover"
-              >
-                Team registration
-                <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              {hackathon.rulebookHref && (
-                <a
-                  href={hackathon.rulebookHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-7 py-3 text-sm font-bold text-pink-ink transition-colors hover:border-pink"
-                >
-                  <FileText aria-hidden className="h-4 w-4" />
-                  Rulebook
-                </a>
-              )}
-            </div>
-
-            <nav aria-label="Hackathon tracks" className="mt-10 flex flex-wrap gap-3">
+            <nav aria-label="Hackathon page sections" className="mt-8 flex flex-wrap gap-3">
+              <a href="#results" className="rounded-full border border-pink/40 bg-pink/10 px-5 py-2 text-sm font-semibold text-pink-ink transition-colors hover:border-pink">Winners</a>
               {hackathon.tracks.map((track) => (
                 <a
                   key={track.id}
@@ -92,9 +71,12 @@ export default function HackathonPage() {
                   {track.label} track
                 </a>
               ))}
+              {hackathon.rulebookHref && <a href="#rulebook" className="rounded-full border border-line px-5 py-2 text-sm text-ink-dim transition-colors hover:border-pink/50 hover:text-pink-ink">Rulebook</a>}
             </nav>
           </div>
         </section>
+
+        <HackathonWinners />
 
         {hackathon.tracks.map((track) => {
           const statements = problemStatements.filter((statement) => statement.trackId === track.id);
@@ -183,6 +165,20 @@ export default function HackathonPage() {
             </Section>
           );
         })}
+
+        {hackathon.rulebookHref && (
+          <Section id="rulebook" className="bg-surface/20">
+            <SectionHeading title="Rulebook" meta="Hackathon archive" description="Review the rules and submission requirements used for the 2026 hackathon." />
+            <a
+              href={hackathon.rulebookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-pink/30 bg-pink/10 px-6 py-3 text-sm font-bold text-pink-ink transition-colors hover:border-pink"
+            >
+              <FileText aria-hidden className="h-4 w-4" /> Open the rulebook
+            </a>
+          </Section>
+        )}
       </main>
       <Footer />
     </>
